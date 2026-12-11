@@ -14,7 +14,11 @@ fi
 if [ -n "$missing" ]; then
   echo "Missing:$missing"
   echo "Install them, then run  sh setup.sh  again:"
-  echo "  sudo apt install qemu-system-x86 gcc-multilib gdb make"
+  echo "  sudo apt update && sudo apt install -y qemu-system-x86 gcc-multilib gdb make"
+  case "$missing" in *gcc-multilib*)
+    echo "To install gcc multilib, use this command:"
+    echo "  sudo apt update && sudo apt install -y gcc-multilib" ;;
+  esac
   exit 1
 fi
 

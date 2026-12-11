@@ -9,7 +9,13 @@ In this lab you run **xv6**, a small teaching operating system, inside the **QEM
 You need an Ubuntu machine (the lab PCs already have everything). On your own laptop, install the tools first:
 
 ```sh
-sudo apt install qemu-system-x86 gcc-multilib gdb make git
+sudo apt update && sudo apt install -y qemu-system-x86 gcc-multilib gdb make git
+```
+
+To install gcc multilib on its own, use this command:
+
+```sh
+sudo apt update && sudo apt install -y gcc-multilib
 ```
 
 Then get this repository and build it:
